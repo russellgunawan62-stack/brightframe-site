@@ -160,8 +160,8 @@ button { font: inherit; color: inherit; }
 .promo__badge { background: rgba(10,11,15,.08); border: 1px solid rgba(10,11,15,.2); border-radius: 8px; padding: 5px 10px; font-weight: 700; font-size: 12px; letter-spacing: .06em; }
 .founding { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border: 1px solid var(--line-2); border-radius: 16px; padding: 14px 20px; color: #D5D7DD; font-size: 15px; }
 .plans { margin-top: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-.plan { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 16px; transition: transform .5s var(--ease), border-color .4s, box-shadow .5s; }
-.plan:hover { transform: translateY(-6px); border-color: #3A3F4C; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
+.plan { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 16px; transition: translate .5s var(--ease), border-color .4s, box-shadow .5s; }
+.plan:hover { translate: 0 -6px; border-color: #3A3F4C; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
 .plan__tier { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
 .plan h3 { font-size: 22px; font-weight: 600; margin-top: -10px; }
 .plan__desc { color: var(--muted); font-size: 14px; min-height: 66px; }

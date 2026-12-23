@@ -428,10 +428,10 @@ export default function App() {
         if (!conditions.motion) return;
 
         // Hero entrance for the non-SplitText parts.
-        gsap.from('.hero-fade', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.55 });
-        gsap.from('.hero__pill', { y: 12, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.1 });
-        gsap.from('.device', { y: 60, opacity: 0, duration: 1.3, ease: 'power3.out', stagger: 0.12, delay: 0.35 });
-        gsap.from('.hero__chip', { scale: 0.6, opacity: 0, duration: 0.7, ease: 'back.out(1.8)', delay: 1.2 });
+        gsap.fromTo('.hero-fade', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.55, clearProps: 'transform' });
+        gsap.fromTo('.hero__pill', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.1, clearProps: 'transform' });
+        gsap.fromTo('.device', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, ease: 'power3.out', stagger: 0.12, delay: 0.35 });
+        gsap.fromTo('.hero__chip', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(1.8)', delay: 1.2, clearProps: 'transform' });
 
         // Gentle parallax on the hero devices.
         gsap.utils.toArray('[data-parallax]').forEach(el => {
@@ -445,13 +445,13 @@ export default function App() {
         gsap.set('.reveal', { opacity: 0 });
         ScrollTrigger.batch('.reveal', {
           start: 'top 88%', once: true,
-          onEnter: els => gsap.fromTo(els, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08 })
+          onEnter: els => gsap.fromTo(els, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' })
         });
 
         // Card grids rise in sequence.
         gsap.utils.toArray('[data-stagger]').forEach(grid => {
-          gsap.from(grid.children, {
-            y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08,
+          gsap.fromTo(grid.children, { y: 50, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08, clearProps: 'transform',
             scrollTrigger: { trigger: grid, start: 'top 85%', once: true }
           });
         });
@@ -488,8 +488,8 @@ export default function App() {
         });
 
         // CTA panel grows into place.
-        gsap.from('[data-cta]', {
-          scale: 0.94, borderRadius: 60, opacity: 0.4, ease: 'power2.out',
+        gsap.fromTo('[data-cta]', { scale: 0.94, borderRadius: 60, opacity: 0.4 }, {
+          scale: 1, borderRadius: 32, opacity: 1, ease: 'power2.out',
           scrollTrigger: { trigger: '[data-cta]', start: 'top 95%', end: 'top 55%', scrub: true }
         });
 
