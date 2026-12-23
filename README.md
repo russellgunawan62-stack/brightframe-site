@@ -16,7 +16,7 @@ Upload the contents of `dist/` to any static host (Netlify, Vercel, Cloudflare P
 ## Edit content
 
 All copy, prices, portfolio items and contact details are in `src/data.js`.
-Replace every `[PLACEHOLDER]`, the Instagram handle and `whatsappUrl` (use `https://wa.me/62XXXXXXXXXX`).
+Contacts (email and Instagram) and the promo end date (`promoEnds`) are set there too.
 
 ## Where things live
 

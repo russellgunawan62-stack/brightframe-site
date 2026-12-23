@@ -343,11 +343,12 @@ function Cta() {
         </div>
         <div className="cta__actions">
           <Magnet padding={50} magnetStrength={3}>
-            <a href={CONTACT.whatsappUrl} className="btn btn--dark btn--lg">Chat via WhatsApp <Icon name="arrow" size={18} /></a>
+            <a href={CONTACT.emailUrl} className="btn btn--dark btn--lg">Email kami <Icon name="arrow" size={18} /></a>
           </Magnet>
           <a href={CONTACT.instagramUrl} className="btn btn--outline-dark btn--lg" target="_blank" rel="noopener">
             <Icon name="ig" size={18} /> DM {CONTACT.instagram}
           </a>
+          <span className="cta__email">{CONTACT.email}</span>
         </div>
       </div>
     </section>
@@ -361,10 +362,9 @@ function Footer() {
         <div className="footer__brand">
           <Logo />
           <p className="muted">Website untuk bisnis Indonesia.</p>
-          <p className="muted">{CONTACT.address}<br />NIB: {CONTACT.nib}</p>
         </div>
         <div><b>Jelajahi</b>{NAV.map(n => <a key={n.href} href={n.href}>{n.label}</a>)}</div>
-        <div><b>Kontak</b><span>WhatsApp: {CONTACT.phone}</span><span>{CONTACT.email}</span><span>Instagram {CONTACT.instagram}</span><span>Senin–Jumat, 09.00–17.00 WIB</span></div>
+        <div><b>Kontak</b><a href={CONTACT.emailUrl}>{CONTACT.email}</a><a href={CONTACT.instagramUrl} target="_blank" rel="noopener">Instagram {CONTACT.instagram}</a></div>
       </div>
       <div className="container footer__base">© 2026 Brightframe. Contoh website yang ditampilkan adalah konsep untuk brand fiktif.</div>
     </footer>

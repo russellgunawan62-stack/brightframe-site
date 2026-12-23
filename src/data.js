@@ -1,13 +1,10 @@
 // All site copy lives here so it can be edited without touching layout code.
 
 export const CONTACT = {
-  instagram: '@brightframe.id', // TODO: ganti dengan handle Instagram asli
+  instagram: '@brightframe.id',
   instagramUrl: 'https://instagram.com/brightframe.id',
-  whatsappUrl: '#kontak', // TODO: ganti dengan https://wa.me/62XXXXXXXXXX
-  email: '[EMAIL ANDA]',
-  phone: '[NOMOR ANDA]',
-  address: '[ALAMAT USAHA ANDA], [KOTA ANDA]',
-  nib: '[NOMOR NIB ANDA]',
+  email: 'brightframe.id@gmail.com',
+  emailUrl: 'mailto:brightframe.id@gmail.com?subject=Konsultasi%20website',
   promoEnds: '[TANGGAL BERAKHIR]'
 };
 

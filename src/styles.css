@@ -219,6 +219,7 @@ button { font: inherit; color: inherit; }
 .cta__copy p { font-size: 18px; color: #2E3310; max-width: 560px; }
 .cta__actions { display: flex; flex-direction: column; gap: 12px; flex: 0 1 320px; }
 .cta__actions .btn { width: 100%; }
+.cta__email { text-align: center; font-size: 14px; color: #2E3310; font-weight: 500; }
 
 /* ---------- footer ---------- */
 .footer { border-top: 1px solid var(--line); padding-top: 56px; }
@@ -275,3 +276,4 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+.footer__grid a.logo { color: var(--text); }
