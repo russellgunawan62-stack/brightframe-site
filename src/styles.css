@@ -277,3 +277,16 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 .footer__grid a.logo { color: var(--text); }
+
+/* ---------- email menu ---------- */
+.email-menu { position: relative; width: 100%; }
+.email-menu > .btn { width: 100%; }
+.email-menu__pop { position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); z-index: 20; display: flex; flex-direction: column; padding: 8px; background: #0F1117; color: var(--text); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.45); animation: pop .25s var(--ease); min-width: 240px; }
+.email-menu__pop a, .email-menu__pop button { text-align: left; background: none; border: 0; padding: 12px 14px; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; color: var(--text); min-height: 44px; }
+.email-menu__pop a:hover, .email-menu__pop button:hover { background: rgba(255,255,255,.07); color: var(--lime); }
+.email-menu__addr { padding: 8px 14px 6px; font-size: 13px; color: var(--dim); border-top: 1px solid var(--line); margin-top: 4px; user-select: all; }
+.footer__email { background: none; border: 0; padding: 0; text-align: left; color: var(--muted); cursor: pointer; font-size: 14px; transition: color .25s; }
+.footer__email:hover { color: var(--text); }
+.footer .email-menu__pop { bottom: calc(100% + 8px); right: auto; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.footer__grid .logo span { color: var(--text); }

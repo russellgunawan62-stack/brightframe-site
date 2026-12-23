@@ -46,6 +46,46 @@ const Logo = () => (
 
 const Eyebrow = ({ children }) => <div className="eyebrow reveal">{children}</div>;
 
+
+/** Email button that works for everyone: Gmail in the browser, the device's
+ *  mail app, or copying the address (mailto alone fails without a mail app). */
+function EmailMenu({ className, children }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const wrap = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = e => { if (wrap.current && !wrap.current.contains(e.target)) setOpen(false); };
+    const esc = e => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(CONTACT.email); }
+    catch {
+      const t = document.createElement('textarea'); t.value = CONTACT.email; document.body.append(t);
+      t.select(); try { document.execCommand('copy'); } catch {} t.remove();
+    }
+    setCopied(true); setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <div className="email-menu" ref={wrap}>
+      <button type="button" className={className} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        {children}
+      </button>
+      {open && (
+        <div className="email-menu__pop" role="menu">
+          <a role="menuitem" href={CONTACT.gmailUrl} target="_blank" rel="noopener" onClick={() => setOpen(false)}>Buka di Gmail</a>
+          <a role="menuitem" href={CONTACT.emailUrl} onClick={() => setOpen(false)}>Buka aplikasi email</a>
+          <button role="menuitem" type="button" onClick={copy}>{copied ? 'Alamat disalin ✓' : 'Salin alamat email'}</button>
+          <div className="email-menu__addr">{CONTACT.email}</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ---------- sections ---------- */
 
 function Nav() {
@@ -331,7 +371,7 @@ function Cta() {
         </div>
         <div className="cta__actions">
           <Magnet padding={50} magnetStrength={3}>
-            <a href={CONTACT.emailUrl} className="btn btn--dark btn--lg">Email kami <Icon name="arrow" size={18} /></a>
+            <EmailMenu className="btn btn--dark btn--lg">Email kami <Icon name="arrow" size={18} /></EmailMenu>
           </Magnet>
           <a href={CONTACT.instagramUrl} className="btn btn--outline-dark btn--lg" target="_blank" rel="noopener">
             <Icon name="ig" size={18} /> DM {CONTACT.instagram}
@@ -352,7 +392,7 @@ function Footer() {
           <p className="muted">Website untuk bisnis Indonesia.</p>
         </div>
         <div><b>Jelajahi</b>{NAV.map(n => <a key={n.href} href={n.href}>{n.label}</a>)}</div>
-        <div><b>Kontak</b><a href={CONTACT.emailUrl}>{CONTACT.email}</a><a href={CONTACT.instagramUrl} target="_blank" rel="noopener">Instagram {CONTACT.instagram}</a></div>
+        <div><b>Kontak</b><EmailMenu className="footer__email">{CONTACT.email}</EmailMenu><a href={CONTACT.instagramUrl} target="_blank" rel="noopener">Instagram {CONTACT.instagram}</a></div>
       </div>
       <div className="container footer__base">© 2026 Brightframe. Contoh website yang ditampilkan adalah konsep untuk brand fiktif.</div>
     </footer>

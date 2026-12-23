@@ -4,7 +4,8 @@ export const CONTACT = {
   instagram: '@brightframe.id',
   instagramUrl: 'https://instagram.com/brightframe.id',
   email: 'brightframe.id@gmail.com',
-  emailUrl: 'mailto:brightframe.id@gmail.com?subject=Konsultasi%20website'
+  emailUrl: 'mailto:brightframe.id@gmail.com?subject=Konsultasi%20website',
+  gmailUrl: 'https://mail.google.com/mail/?view=cm&fs=1&to=brightframe.id@gmail.com&su=Konsultasi%20website'
 };
 
 export const NAV = [
