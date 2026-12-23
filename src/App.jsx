@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 import SplitText from './components/reactbits/SplitText.jsx';
-import ShinyText from './components/reactbits/ShinyText.jsx';
 import SpotlightCard from './components/reactbits/SpotlightCard.jsx';
 import Magnet from './components/reactbits/Magnet.jsx';
 import Aurora from './components/reactbits/Aurora.jsx';
@@ -229,17 +228,6 @@ function Pricing() {
           <p className="muted reveal">Sekali bayar dalam rupiah, sudah termasuk domain, hosting, dan SSL tahun pertama. Penawaran tertulis sebelum pembayaran apa pun.</p>
         </div>
 
-        <div className="promo reveal">
-          <span className="promo__badge">
-            <ShinyText text="PROMO PELUNCURAN" color="#0A0B0F" shineColor="#6b7a10" speed={3} />
-          </span>
-          <span>Hemat hingga 30% untuk semua paket, berlaku sampai {CONTACT.promoEnds}. Setelah itu harga kembali normal.</span>
-        </div>
-        <div className="founding reveal">
-          <span className="tag tag--lime">Klien pertama</span>
-          10 klien pertama mendapat Brightframe Care gratis 3 bulan (senilai Rp 1.050.000), cukup dengan memberikan ulasan yang jujur.
-        </div>
-
         <div className="plans" data-stagger>
           {PLANS.map(p => (
             <article key={p.name} className={`plan ${p.featured ? 'plan--featured' : ''}`}>
@@ -268,7 +256,7 @@ function Pricing() {
             <div><b>Rp 350.000</b><span className="muted"> / bulan</span></div>
           </div>
         </div>
-        <p className="fineprint">Harga belum termasuk PPN jika berlaku. Tanpa Care, perpanjangan domain &amp; hosting mulai tahun kedua sesuai biaya aktual, yang kami informasikan sejak awal.</p>
+        <p className="fineprint">Harga coret adalah harga normal; harga diskon berlaku selama masa promo. Harga belum termasuk PPN jika berlaku. Tanpa Care, perpanjangan domain &amp; hosting mulai tahun kedua sesuai biaya aktual, yang kami informasikan sejak awal.</p>
       </div>
     </section>
   );

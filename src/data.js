@@ -4,8 +4,7 @@ export const CONTACT = {
   instagram: '@brightframe.id',
   instagramUrl: 'https://instagram.com/brightframe.id',
   email: 'brightframe.id@gmail.com',
-  emailUrl: 'mailto:brightframe.id@gmail.com?subject=Konsultasi%20website',
-  promoEnds: '[TANGGAL BERAKHIR]'
+  emailUrl: 'mailto:brightframe.id@gmail.com?subject=Konsultasi%20website'
 };
 
 export const NAV = [
